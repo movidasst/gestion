@@ -8,6 +8,7 @@
     ['members', 'Integrantes', 'fa-users'],
     ['consultas', 'Consultas', 'fa-magnifying-glass'],
     ['academy', 'Academia', 'fa-graduation-cap'],
+    ['inscripciones', 'Inscripciones', 'fa-user-plus'],
     ['payments', 'Pagos', 'fa-receipt'],
     ['correos', 'Correos', 'fa-envelope']
   ];
@@ -29,7 +30,7 @@
     icon.setAttribute('aria-hidden', 'true');
     const caption = document.createElement('span');
     caption.className = 'gestion-nav-label';
-    caption.textContent = label;
+    caption.textContent = id === 'inscripciones' ? 'Inscribir' : label;
     button.append(icon, caption);
     if (id !== 'correos') button.addEventListener('click', () => {
       sources.get(id).click();

@@ -64,7 +64,7 @@
  #appView.gestion-ui-ready .academy-view-tab{flex:none}
  #appView.gestion-ui-ready .gestion-mobile-nav{
    display:grid;position:fixed;left:0;right:0;bottom:0;z-index:85;
-   grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+   grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
    min-height:var(--gestion-dock-h);padding:5px max(5px,env(safe-area-inset-left,0px))
      calc(5px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-right,0px));
    background:#fff;border-top:1px solid #dce8ec;

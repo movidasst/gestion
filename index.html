@@ -13,11 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="gestion-responsive.css?v=20261111-correos5">
+  <link rel="stylesheet" href="gestion-responsive.css?v=20261128-inscripciones">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="gestion-inscripciones.css?v=20261128">
   <style>
     :root{--navy:#00205b;--navy2:#031d45;--teal:#007b85;--green:#70ad47;--yellow:#ffb600;--bg:#f4f8fa;--card:#fff;--ink:#17324a;--muted:#647b8d;--line:#dce7eb;--danger:#c53a4b;--shadow:0 16px 45px rgba(0,32,91,.11)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf7f7,#f7fafc 45%,#eef3fa);color:var(--ink);font-family:Outfit,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
@@ -72,7 +73,7 @@
     </div></header>
 
     <main class="layout">
-      <nav class="module-nav" aria-label="Módulos de gestión"><button class="module-tab active" data-module="members"><i class="fa-solid fa-users"></i> Integrantes</button><button class="module-tab" data-module="consultas"><i class="fa-solid fa-magnifying-glass"></i> Consultas</button><button class="module-tab" data-module="academy"><i class="fa-solid fa-graduation-cap"></i> Academia</button><button class="module-tab" data-module="payments"><i class="fa-solid fa-receipt"></i> Pagos <span id="paymentsPendingBadge" class="payment-count" hidden>0</span></button><a class="module-tab" href="correos.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none"><i class="fa-solid fa-envelope-open-text"></i> Correos</a></nav>
+      <nav class="module-nav" aria-label="Módulos de gestión"><button class="module-tab active" data-module="members"><i class="fa-solid fa-users"></i> Integrantes</button><button class="module-tab" data-module="consultas"><i class="fa-solid fa-magnifying-glass"></i> Consultas</button><button class="module-tab" data-module="academy"><i class="fa-solid fa-graduation-cap"></i> Academia</button><button class="module-tab" data-module="inscripciones"><i class="fa-solid fa-user-plus"></i> Inscripciones</button><button class="module-tab" data-module="payments"><i class="fa-solid fa-receipt"></i> Pagos <span id="paymentsPendingBadge" class="payment-count" hidden>0</span></button><a class="module-tab" href="correos.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none"><i class="fa-solid fa-envelope-open-text"></i> Correos</a></nav>
       <section id="membersModule">
       <div class="hero"><div><div class="eyebrow">Administración centralizada</div><h2>Integrantes de la red</h2><p>Consulta, corrige y controla la información sin entrar al panel técnico.</p></div><button id="queueHeroBtn" class="btn btn-secondary"><i class="fa-solid fa-envelope-open-text"></i><span>Control de correos</span></button></div>
       <section class="stats">
@@ -343,6 +344,35 @@
         </section>
       </section>
 
+      <section id="inscripcionesModule" hidden>
+        <div class="hero"><div><div class="eyebrow">Academia Movida SST</div><h2>Inscripciones</h2><p>Elige un curso, busca participantes y matricula a uno o varios.</p></div><button id="enrolReload" class="btn btn-secondary" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Actualizar cursos</button></div>
+        <div id="enrolNotice" class="enrol-notice" role="status" aria-live="polite" hidden></div>
+        <fieldset id="enrolControls" class="enrol-controls">
+          <div class="enrol-grid">
+            <section class="panel enrol-course-panel" aria-labelledby="enrolCoursesHeading">
+              <div class="panel-head"><h3 id="enrolCoursesHeading">Curso</h3><span id="enrolCourseCount" class="badge teal">0</span></div>
+              <div class="enrol-pad"><label for="enrolCourseSearch">Buscar curso</label><input id="enrolCourseSearch" class="control" type="search" placeholder="Nombre del curso" autocomplete="off"></div>
+              <div id="enrolCourseList" class="enrol-course-list" aria-label="Cursos disponibles"></div>
+            </section>
+            <section class="panel enrol-participants" aria-labelledby="enrolParticipantsHeading">
+              <div class="panel-head"><div><h3 id="enrolParticipantsHeading">Participantes</h3><p id="enrolChosenCourse" class="enrol-help">Selecciona un curso para comenzar.</p></div></div>
+              <div class="enrol-pad">
+                <label for="enrolMemberSearch">Buscar en la base de integrantes</label>
+                <div class="enrol-search"><input id="enrolMemberSearch" class="control" type="search" placeholder="Nombre, documento o correo" autocomplete="off" disabled><button id="enrolSearchBtn" class="btn btn-secondary" type="button" disabled>Buscar</button></div>
+                <p id="enrolSearchStatus" class="enrol-help" role="status" aria-live="polite">Puedes seleccionar personas de distintas búsquedas.</p>
+                <div id="enrolMemberResults" class="enrol-member-results"></div>
+              </div>
+              <div class="enrol-selection">
+                <div class="enrol-selection-head"><h4 id="enrolSelectedCount">Seleccionados (0)</h4><button id="enrolClear" class="btn btn-secondary" type="button" disabled>Limpiar selección</button></div>
+                <div id="enrolSelectedList"><p class="enrol-help">Todavía no has seleccionado participantes.</p></div>
+                <p class="enrol-help">Si falta la cuenta de Moodle, se intentará crear o vincular al matricular. Quienes ya estén inscritos se omiten.</p>
+                <div class="enrol-submit"><span id="enrolReadyCount" role="status" aria-live="polite">0 pendientes de matrícula</span><button id="enrolSubmit" class="btn btn-primary" type="button" disabled><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Matricular seleccionados</button></div>
+              </div>
+            </section>
+          </div>
+        </fieldset>
+      </section>
+
       <section id="paymentsModule" hidden>
         <div class="hero"><div><div class="eyebrow">Academia Movida SST</div><h2>Validación de pagos</h2><p>Revisa las capturas enviadas en Moodle y habilita el contenido con una sola aprobación.</p></div><button id="reloadPaymentsBtn" class="btn btn-secondary"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
         <section class="stats">
@@ -556,7 +586,7 @@
     async function renderPaymentFile(fileIndex){const row=state.payments.current,file=row?.files?.[fileIndex];if(!row||!file)return;$('paymentFileButtons').querySelectorAll('[data-payment-file]').forEach(button=>button.classList.toggle('active',Number(button.dataset.paymentFile)===fileIndex));state.payments.fileIndex=fileIndex;if(state.payments.blobUrl){URL.revokeObjectURL(state.payments.blobUrl);state.payments.blobUrl=null}$('paymentViewer').innerHTML='<div class="spinner" aria-label="Cargando comprobante"></div>';try{const blob=await fetchPaymentFile(row.submission_id,fileIndex),url=URL.createObjectURL(blob);state.payments.blobUrl=url;if(blob.type==='application/pdf')$('paymentViewer').innerHTML=`<iframe src="${url}" title="${safe(file.filename)}"></iframe>`;else if(blob.type.startsWith('image/'))$('paymentViewer').innerHTML=`<img src="${url}" alt="Comprobante ${safe(file.filename)}">`;else $('paymentViewer').innerHTML=`<a href="${url}" download="${safe(file.filename)}"><i class="fa-solid fa-download"></i> Descargar ${safe(file.filename)}</a>`}catch(e){$('paymentViewer').innerHTML=`<div class="empty"><i class="fa-solid fa-file-circle-exclamation"></i>${safe(e.message||'No se pudo mostrar el comprobante.')}</div>`}}
     function closePaymentEvidence(){if(state.payments.blobUrl){URL.revokeObjectURL(state.payments.blobUrl);state.payments.blobUrl=null}$('paymentModal').classList.remove('show');$('paymentModal').setAttribute('aria-hidden','true');if(!$('memberDrawer').classList.contains('show')&&!$('queueModal').classList.contains('show'))$('backdrop').classList.remove('show');state.payments.current=null;$('paymentViewer').innerHTML='<span class="person-sub">Selecciona un comprobante.</span>'}
     async function approvePayment(){const row=state.payments.current;if(!row||row.processed)return;if(!confirm(`¿Confirmas que revisaste el comprobante de ${row.student?.fullname||'este estudiante'} para “${row.course?.fullname||'este curso'}” y deseas colocar 100 en Moodle?`))return;showLoading(true);try{const result=await academyApi('approve_payment',{submission_id:row.submission_id});toast(result.already_processed?'La entrega ya estaba calificada en Moodle.':'Pago aprobado. Moodle recibió la calificación 100.');closePaymentEvidence();await loadPayments()}catch(e){toast(e.message||'No se pudo aprobar el pago.',true)}finally{showLoading(false)}}
-    function switchModule(name){if(!['members','consultas','academy','payments'].includes(name))return;document.querySelectorAll('.module-tab').forEach(b=>b.classList.toggle('active',b.dataset.module===name));$('membersModule').hidden=name!=='members';$('consultasModule').hidden=name!=='consultas';$('academyModule').hidden=name!=='academy';$('paymentsModule').hidden=name!=='payments';if(name==='consultas')setTimeout(()=>$('consultInput').focus(),0);if(name==='academy'&&!state.academy.loaded){showLoading(true);loadAcademy().catch(e=>toast(e.message,true)).finally(()=>showLoading(false))}if(name==='payments'&&!state.payments.loaded){showLoading(true);loadPayments().catch(e=>toast(e.message,true)).finally(()=>showLoading(false))}}
+    function switchModule(name){if(!['members','consultas','academy','payments','inscripciones'].includes(name))return;document.querySelectorAll('.module-tab').forEach(b=>b.classList.toggle('active',b.dataset.module===name));$('membersModule').hidden=name!=='members';$('consultasModule').hidden=name!=='consultas';$('academyModule').hidden=name!=='academy';$('paymentsModule').hidden=name!=='payments';$('inscripcionesModule').hidden=name!=='inscripciones';if(name==='inscripciones')window.gestionInscripciones?.open();if(name==='consultas')setTimeout(()=>$('consultInput').focus(),0);if(name==='academy'&&!state.academy.loaded){showLoading(true);loadAcademy().catch(e=>toast(e.message,true)).finally(()=>showLoading(false))}if(name==='payments'&&!state.payments.loaded){showLoading(true);loadPayments().catch(e=>toast(e.message,true)).finally(()=>showLoading(false))}}
     function exportPage(){if(!state.members.length)return toast('No hay datos visibles para exportar.',true);const cols=['id','nombres','apellidos','documento','pais_iso2','pais_nombre','estado','municipio','correo','telefono_e164','whatsapp_username','edad','genero','grado','carrera','laboral','moodle_sync_status','correo_estado'];const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;const csv='\ufeff'+[cols.join(','),...state.members.map(r=>cols.map(c=>esc(r[c])).join(','))].join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`integrantes_pagina_${state.page+1}.csv`;a.click();URL.revokeObjectURL(a.href)}
     $('loginForm').addEventListener('submit',async e=>{e.preventDefault();showLoading(true);$('loginError').hidden=true;try{const {error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;if(await ensureAdmin())await loadAll()}catch(err){showLogin(err.message||'No fue posible iniciar sesión.')}finally{showLoading(false)}});
     $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();showLogin()});$('refreshBtn').addEventListener('click',loadAll);$('processesCard').addEventListener('click',openIncidents);$('incidentsClose').addEventListener('click',closeIncidents);$('incidentsRefresh').addEventListener('click',loadIncidents);$('queueTopBtn').addEventListener('click',openQueue);$('queueHeroBtn').addEventListener('click',openQueue);$('queueClose').addEventListener('click',closeQueue);$('queueFilter').addEventListener('change',loadQueue);$('drawerClose').addEventListener('click',closeDrawer);$('drawerCancel').addEventListener('click',closeDrawer);$('saveBtn').addEventListener('click',saveCurrent);$('backdrop').addEventListener('click',()=>{closeDrawer();closeQueue();closeIncidents();closePaymentEvidence()});$('paymentModalClose').addEventListener('click',closePaymentEvidence);$('paymentCancelBtn').addEventListener('click',closePaymentEvidence);$('paymentApproveBtn').addEventListener('click',approvePayment);$('exportBtn').addEventListener('click',exportPage);$('prevBtn').addEventListener('click',async()=>{if(state.page>0){state.page--;await loadMembers()}});$('nextBtn').addEventListener('click',async()=>{if((state.page+1)*state.limit<state.total){state.page++;await loadMembers()}});
@@ -568,7 +598,8 @@
   <script src="gestion-hardening.js?v=20260923-1841" defer></script>
   <script src="gestion-payments-v2.js" defer></script>
   <script src="gestion-ux-v2.js" defer></script>
-  <script src="gestion-responsive.js?v=20261111-correos5" defer></script>
+  <script src="gestion-inscripciones.js?v=20261128" defer></script>
+  <script src="gestion-responsive.js?v=20261128-inscripciones" defer></script>
 </body>
 </html>
 

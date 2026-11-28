@@ -1,0 +1,25 @@
+#inscripcionesModule{font-size:1rem}
+.enrol-controls{border:0;padding:0;margin:0;min-width:0}
+.enrol-grid{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:18px;align-items:start}
+.enrol-grid .panel{min-width:0}
+.enrol-grid h3{font-size:1.125rem}.enrol-grid h4{margin:0;color:var(--navy);font-size:1rem}
+.enrol-grid label{display:block;margin-bottom:8px;font-weight:700;font-size:.9375rem}
+.enrol-grid .control,.enrol-grid .btn{font-size:1rem;min-height:44px}
+.enrol-pad{padding:18px}.enrol-course-list{padding:0 12px 12px;max-height:540px;overflow:auto;display:grid;gap:6px}
+.enrol-course{width:100%;border:1px solid transparent;border-radius:12px;background:#f5f9fa;color:var(--navy);padding:14px;text-align:left;line-height:1.4;font-size:1rem;overflow-wrap:anywhere}
+.enrol-course[aria-pressed=true]{background:#e8f6f5;border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.enrol-course small{display:block;font-size:.875rem;color:var(--muted);margin-top:4px}
+.enrol-course:hover{border-color:var(--teal)}
+.enrol-help{font-size:.9375rem;line-height:1.5;color:var(--muted);margin:8px 0}
+.enrol-search{display:flex;gap:8px}.enrol-search input{min-width:0;flex:1}
+.enrol-member-results{display:grid;gap:8px;max-height:350px;overflow:auto}
+.enrol-person{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.enrol-person>div{min-width:0;overflow-wrap:anywhere}.enrol-person b{color:var(--navy);font-size:1rem}.enrol-person p{margin:4px 0;font-size:.875rem;color:var(--muted);line-height:1.45}
+.enrol-person .btn{flex-shrink:0;padding:9px 12px}
+.enrol-selection{border-top:1px solid var(--line);padding:18px}.enrol-selection-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.enrol-state{display:block;color:var(--teal);font-size:.875rem;line-height:1.4;margin-top:6px}.enrol-state.error{color:var(--danger)}
+.enrol-submit{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.9375rem}
+.enrol-notice{padding:14px 18px;margin:0 0 16px;border:1px solid #badbd8;border-radius:14px;background:#e8f6f5;color:#075e65;font-size:1rem;line-height:1.5}.enrol-notice.error{border-color:#edb8bf;background:#fff0f2;color:#a52d40}
+#inscripcionesModule button:disabled{opacity:.55;cursor:default}#inscripcionesModule :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:850px){.enrol-grid{grid-template-columns:minmax(0,1fr)}.enrol-course-list{max-height:235px}.enrol-submit .btn{width:100%}.enrol-selection-head{flex-wrap:wrap}}
+@media(max-width:390px){.enrol-search{flex-wrap:wrap}.enrol-search .btn{width:100%}.enrol-pad,.enrol-selection{padding:14px}}

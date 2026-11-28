@@ -36,6 +36,8 @@ jobs:
           test -f gestion-ux-v2.js
           test -f gestion-responsive.js
           test -f gestion-responsive.css
+          test -f gestion-inscripciones.js
+          test -f gestion-inscripciones.css
 
       - name: Validar sintaxis JavaScript
         shell: bash
@@ -45,6 +47,7 @@ jobs:
           node --check gestion-payments-v2.js
           node --check gestion-ux-v2.js
           node --check gestion-responsive.js
+          node --check gestion-inscripciones.js
 
       - name: Inyectar mejoras modulares
         shell: bash
